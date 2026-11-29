@@ -1,0 +1,76 @@
+<resources>
+    <string name="app_name">WorkTrack</string>
+    <string name="app_tagline">Offline Attendance, Salary &amp; EPFO Ledger</string>
+
+    <string name="nav_today">Today</string>
+    <string name="nav_attendance">Attendance</string>
+    <string name="nav_salary">Salary</string>
+    <string name="nav_epfo">EPFO</string>
+    <string name="nav_profiles">Profiles</string>
+
+    <string name="badge_offline_only">100% Offline</string>
+    <string name="badge_phase_foundation">Phase 1 Foundation</string>
+    <string name="badge_phase_two">Phase 2 • Profiles &amp; Policies</string>
+    <string name="badge_phase_three">Phase 3 • Attendance &amp; Corrections</string>
+    <string name="tab_attendance_sessions">Sessions</string>
+    <string name="tab_attendance_leave">Leave &amp; Comp-Off</string>
+
+    <string name="today_title">WorkTrack Ledger</string>
+    <string name="today_empty_profile_title">No Work Profile Configured Yet</string>
+    <string name="today_empty_profile_body">Create a Work Profile to set its IANA timezone, named shift templates, and effective-dated salary and EPFO policy rules.</string>
+    <string name="today_metrics_heading">Local Storage Health</string>
+    <string name="metric_profiles_label">Work Profiles</string>
+    <string name="metric_policies_label">Policy Versions</string>
+    <string name="metric_sessions_label">Attendance Sessions</string>
+    <string name="metric_audit_label">Audit Entries</string>
+    <string name="metric_timezone_label">Device Zone</string>
+
+    <string name="section_attendance_title">Attendance Sessions</string>
+    <string name="section_attendance_body">Supports multiple shifts per work date, named shift templates, fixed UTC timestamps with offset, and explicit audit-logged corrections. Interactive Clock In and Clock Out arrive in Phase 3.</string>
+
+    <string name="section_salary_title">Salary Cycles</string>
+    <string name="section_salary_body">Keyed by actual cycle start and end dates (such as 26th to 25th), with immutable finalized snapshots and explicit reconciliation. Pay-cycle calculations arrive in Phase 5.</string>
+
+    <string name="section_epfo_title">EPFO Tracker</string>
+    <string name="section_epfo_body">Separates estimated, payslip-deducted, and passbook-verified amounts with visible effective-dated assumptions. Never marks a deposit verified without your passbook record. Arrives in Phase 6.</string>
+
+    <string name="section_profiles_title">Work Profiles &amp; Policies</string>
+    <string name="section_profiles_body">Each employer profile holds its own timezone, shift templates, and non-overlapping effective-dated policy versions. Profile and policy management arrive in Phase 2.</string>
+
+    <string name="theme_mode_label">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="clock_format_label">24-hour clock display</string>
+    <string name="version_footer_format">Version %1$s (%2$d) • Offline Local SQLite</string>
+
+    <string name="kit_screen_title">Kit &amp; Tools</string>
+    <string name="kit_today_card_title">🧰 Kit &amp; Tools</string>
+    <string name="kit_today_card_empty">Track work gear and personal tools by location</string>
+    <string name="kit_today_card_no_profile">Set up a Work Profile to track personal kit and tools</string>
+    <string name="kit_today_card_action">Open</string>
+    <string name="kit_back_content_description">Back</string>
+    <string name="kit_no_profile_subtitle">No Work Profile selected</string>
+    <string name="kit_no_profile_body">Kit items belong to a Work Profile so each employer has its own inventory. Shared locations can still be customized anytime.</string>
+    <string name="kit_dialog_add_title">🧰 Add Kit Item</string>
+    <string name="kit_dialog_edit_title">🧰 Edit Kit Item</string>
+    <string name="kit_dialog_delete_title">Remove Kit Item</string>
+    <string name="kit_dialog_locations_title">📍 Manage Kit Locations</string>
+    <string name="kit_locations_shared_note">Kit Locations are shared across all Work Profiles and audited globally without employer attribution.</string>
+
+    <string name="commute_screen_title">Daily Commute</string>
+    <string name="commute_today_card_title">🚌 Daily Commute</string>
+    <string name="commute_today_card_empty">Log outbound and return pickup/drop journeys</string>
+    <string name="commute_today_card_no_profile">Set up a Work Profile to track daily commute logs</string>
+    <string name="commute_today_card_action">Open</string>
+    <string name="commute_back_content_description">Back</string>
+    <string name="commute_no_profile_subtitle">No Work Profile selected</string>
+    <string name="commute_no_profile_body">Daily commute logs belong to a Work Profile so each employer keeps its own travel history. Shared places and travel modes can still be customized anytime.</string>
+    <string name="commute_dialog_add_title">🚌 Log Daily Commute</string>
+    <string name="commute_dialog_edit_title">🚌 Edit Daily Commute</string>
+    <string name="commute_dialog_delete_title">Remove Commute Log</string>
+    <string name="commute_dialog_places_title">📍 Manage Saved Places</string>
+    <string name="commute_dialog_modes_title">🚌 Manage Travel Modes</string>
+    <string name="commute_places_shared_note">Saved Places are shared across all Work Profiles and audited globally without employer attribution. Historical commute logs preserve their saved place names.</string>
+    <string name="commute_modes_shared_note">Travel Modes are shared across all Work Profiles and audited globally without employer attribution. Historical commute logs preserve their saved mode names.</string>
+</resources>

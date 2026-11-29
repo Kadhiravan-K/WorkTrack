@@ -1,0 +1,1349 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "1d942cf0592c684c9e5e63855f597843",
+    "entities": [
+      {
+        "tableName": "work_profiles",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `employerName` TEXT NOT NULL, `roleTitle` TEXT, `currencyCode` TEXT NOT NULL, `timeZoneId` TEXT NOT NULL, `joinDate` TEXT NOT NULL, `exitDate` TEXT, `isActive` INTEGER NOT NULL, `isArchived` INTEGER NOT NULL, `notes` TEXT, `createdAtEpochMs` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "employerName",
+            "columnName": "employerName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "roleTitle",
+            "columnName": "roleTitle",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "currencyCode",
+            "columnName": "currencyCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timeZoneId",
+            "columnName": "timeZoneId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "joinDate",
+            "columnName": "joinDate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "exitDate",
+            "columnName": "exitDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isActive",
+            "columnName": "isActive",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isArchived",
+            "columnName": "isArchived",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "createdAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updatedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_work_profiles_isArchived_isActive",
+            "unique": false,
+            "columnNames": [
+              "isArchived",
+              "isActive"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_work_profiles_isArchived_isActive` ON `${TABLE_NAME}` (`isArchived`, `isActive`)"
+          }
+        ]
+      },
+      {
+        "tableName": "shift_templates",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `workProfileId` INTEGER NOT NULL, `name` TEXT NOT NULL, `startMinutesFromMidnight` INTEGER NOT NULL, `durationMinutes` INTEGER NOT NULL, `breakMinutes` INTEGER NOT NULL, `graceLateMinutes` INTEGER NOT NULL, `halfDayThresholdMinutes` INTEGER NOT NULL, `overtimeEnabled` INTEGER NOT NULL, `overtimeThresholdMinutes` INTEGER NOT NULL, `overtimeMultiplierBps` INTEGER NOT NULL, `isDefault` INTEGER NOT NULL, `isArchived` INTEGER NOT NULL, `createdAtEpochMs` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL, FOREIGN KEY(`workProfileId`) REFERENCES `work_profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workProfileId",
+            "columnName": "workProfileId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startMinutesFromMidnight",
+            "columnName": "startMinutesFromMidnight",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "durationMinutes",
+            "columnName": "durationMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "breakMinutes",
+            "columnName": "breakMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "graceLateMinutes",
+            "columnName": "graceLateMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "halfDayThresholdMinutes",
+            "columnName": "halfDayThresholdMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "overtimeEnabled",
+            "columnName": "overtimeEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "overtimeThresholdMinutes",
+            "columnName": "overtimeThresholdMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "overtimeMultiplierBps",
+            "columnName": "overtimeMultiplierBps",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isDefault",
+            "columnName": "isDefault",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isArchived",
+            "columnName": "isArchived",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "createdAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updatedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_shift_templates_workProfileId_isArchived",
+            "unique": false,
+            "columnNames": [
+              "workProfileId",
+              "isArchived"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_shift_templates_workProfileId_isArchived` ON `${TABLE_NAME}` (`workProfileId`, `isArchived`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "work_profiles",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "workProfileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "policy_versions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `workProfileId` INTEGER NOT NULL, `versionNumber` INTEGER NOT NULL, `effectiveFrom` TEXT NOT NULL, `effectiveTo` TEXT, `changeReason` TEXT, `payCycleStartDay` INTEGER NOT NULL, `payDateDay` INTEGER NOT NULL, `cycleLabelRule` TEXT NOT NULL, `salaryBasis` TEXT NOT NULL, `basicPaise` INTEGER NOT NULL, `daPaise` INTEGER NOT NULL, `hraPaise` INTEGER NOT NULL, `specialAllowancePaise` INTEGER NOT NULL, `otherFixedAllowancesJson` TEXT NOT NULL, `prorationMode` TEXT NOT NULL, `defaultShiftTemplateId` INTEGER, `weeklyOffDaysMask` INTEGER NOT NULL, `alternateSaturdayRule` TEXT NOT NULL, `defaultOvertimeThresholdMinutes` INTEGER NOT NULL, `defaultOvertimeMultiplierBps` INTEGER NOT NULL, `leaveQuotasJson` TEXT NOT NULL, `compOffEnabled` INTEGER NOT NULL, `compOffExpiryDays` INTEGER, `canteenChargeMode` TEXT NOT NULL, `canteenRatePaise` INTEGER NOT NULL, `professionalTaxPaise` INTEGER NOT NULL, `customDeductionsJson` TEXT NOT NULL, `epfEnabled` INTEGER NOT NULL, `epfWageBasis` TEXT NOT NULL, `epfCustomWagePaise` INTEGER, `epfCustomComponentKeysJson` TEXT, `epfWageCeilingPaise` INTEGER, `capAppliesToEmployee` INTEGER NOT NULL, `capAppliesToEmployerEpf` INTEGER NOT NULL, `capAppliesToEmployerEps` INTEGER NOT NULL, `employeeEpfRateBps` INTEGER NOT NULL, `employerEpfRateBps` INTEGER NOT NULL, `employerEpsRateBps` INTEGER NOT NULL, `epsMonthlyCapPaise` INTEGER, `vpfMode` TEXT NOT NULL, `vpfValue` INTEGER NOT NULL, `epfRoundingMode` TEXT NOT NULL, `createdAtEpochMs` INTEGER NOT NULL, FOREIGN KEY(`workProfileId`) REFERENCES `work_profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`defaultShiftTemplateId`) REFERENCES `shift_templates`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workProfileId",
+            "columnName": "workProfileId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "versionNumber",
+            "columnName": "versionNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "effectiveFrom",
+            "columnName": "effectiveFrom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "effectiveTo",
+            "columnName": "effectiveTo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "changeReason",
+            "columnName": "changeReason",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "payCycleStartDay",
+            "columnName": "payCycleStartDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payDateDay",
+            "columnName": "payDateDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cycleLabelRule",
+            "columnName": "cycleLabelRule",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "salaryBasis",
+            "columnName": "salaryBasis",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "basicPaise",
+            "columnName": "basicPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "daPaise",
+            "columnName": "daPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hraPaise",
+            "columnName": "hraPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "specialAllowancePaise",
+            "columnName": "specialAllowancePaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "otherFixedAllowancesJson",
+            "columnName": "otherFixedAllowancesJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "prorationMode",
+            "columnName": "prorationMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "defaultShiftTemplateId",
+            "columnName": "defaultShiftTemplateId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "weeklyOffDaysMask",
+            "columnName": "weeklyOffDaysMask",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "alternateSaturdayRule",
+            "columnName": "alternateSaturdayRule",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "defaultOvertimeThresholdMinutes",
+            "columnName": "defaultOvertimeThresholdMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "defaultOvertimeMultiplierBps",
+            "columnName": "defaultOvertimeMultiplierBps",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "leaveQuotasJson",
+            "columnName": "leaveQuotasJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "compOffEnabled",
+            "columnName": "compOffEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "compOffExpiryDays",
+            "columnName": "compOffExpiryDays",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "canteenChargeMode",
+            "columnName": "canteenChargeMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "canteenRatePaise",
+            "columnName": "canteenRatePaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "professionalTaxPaise",
+            "columnName": "professionalTaxPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "customDeductionsJson",
+            "columnName": "customDeductionsJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "epfEnabled",
+            "columnName": "epfEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "epfWageBasis",
+            "columnName": "epfWageBasis",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "epfCustomWagePaise",
+            "columnName": "epfCustomWagePaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "epfCustomComponentKeysJson",
+            "columnName": "epfCustomComponentKeysJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "epfWageCeilingPaise",
+            "columnName": "epfWageCeilingPaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "capAppliesToEmployee",
+            "columnName": "capAppliesToEmployee",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capAppliesToEmployerEpf",
+            "columnName": "capAppliesToEmployerEpf",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capAppliesToEmployerEps",
+            "columnName": "capAppliesToEmployerEps",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "employeeEpfRateBps",
+            "columnName": "employeeEpfRateBps",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "employerEpfRateBps",
+            "columnName": "employerEpfRateBps",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "employerEpsRateBps",
+            "columnName": "employerEpsRateBps",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "epsMonthlyCapPaise",
+            "columnName": "epsMonthlyCapPaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "vpfMode",
+            "columnName": "vpfMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "vpfValue",
+            "columnName": "vpfValue",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "epfRoundingMode",
+            "columnName": "epfRoundingMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "createdAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_policy_versions_workProfileId_versionNumber",
+            "unique": true,
+            "columnNames": [
+              "workProfileId",
+              "versionNumber"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_policy_versions_workProfileId_versionNumber` ON `${TABLE_NAME}` (`workProfileId`, `versionNumber`)"
+          },
+          {
+            "name": "index_policy_versions_workProfileId_effectiveFrom",
+            "unique": false,
+            "columnNames": [
+              "workProfileId",
+              "effectiveFrom"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_policy_versions_workProfileId_effectiveFrom` ON `${TABLE_NAME}` (`workProfileId`, `effectiveFrom`)"
+          },
+          {
+            "name": "index_policy_versions_defaultShiftTemplateId",
+            "unique": false,
+            "columnNames": [
+              "defaultShiftTemplateId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_policy_versions_defaultShiftTemplateId` ON `${TABLE_NAME}` (`defaultShiftTemplateId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "work_profiles",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "workProfileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "shift_templates",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "defaultShiftTemplateId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "attendance_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `workProfileId` INTEGER NOT NULL, `shiftTemplateId` INTEGER, `policyVersionId` INTEGER NOT NULL, `workDate` TEXT NOT NULL, `sessionSequence` INTEGER NOT NULL, `profileTimeZoneId` TEXT NOT NULL, `status` TEXT NOT NULL, `clockInEpochMs` INTEGER, `clockInOffsetSeconds` INTEGER, `clockOutEpochMs` INTEGER, `clockOutOffsetSeconds` INTEGER, `workedMinutes` INTEGER, `overtimeMinutes` INTEGER NOT NULL, `overtimeOverridden` INTEGER NOT NULL, `isLate` INTEGER NOT NULL, `canteenUsedCount` INTEGER NOT NULL, `isCorrected` INTEGER NOT NULL, `notes` TEXT, `createdAtEpochMs` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL, FOREIGN KEY(`workProfileId`) REFERENCES `work_profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`policyVersionId`) REFERENCES `policy_versions`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`shiftTemplateId`) REFERENCES `shift_templates`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workProfileId",
+            "columnName": "workProfileId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "shiftTemplateId",
+            "columnName": "shiftTemplateId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "policyVersionId",
+            "columnName": "policyVersionId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workDate",
+            "columnName": "workDate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionSequence",
+            "columnName": "sessionSequence",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "profileTimeZoneId",
+            "columnName": "profileTimeZoneId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "clockInEpochMs",
+            "columnName": "clockInEpochMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "clockInOffsetSeconds",
+            "columnName": "clockInOffsetSeconds",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "clockOutEpochMs",
+            "columnName": "clockOutEpochMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "clockOutOffsetSeconds",
+            "columnName": "clockOutOffsetSeconds",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "workedMinutes",
+            "columnName": "workedMinutes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "overtimeMinutes",
+            "columnName": "overtimeMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "overtimeOverridden",
+            "columnName": "overtimeOverridden",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isLate",
+            "columnName": "isLate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "canteenUsedCount",
+            "columnName": "canteenUsedCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isCorrected",
+            "columnName": "isCorrected",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "createdAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updatedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_attendance_records_workProfileId_workDate_sessionSequence",
+            "unique": true,
+            "columnNames": [
+              "workProfileId",
+              "workDate",
+              "sessionSequence"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_attendance_records_workProfileId_workDate_sessionSequence` ON `${TABLE_NAME}` (`workProfileId`, `workDate`, `sessionSequence`)"
+          },
+          {
+            "name": "index_attendance_records_workProfileId_status",
+            "unique": false,
+            "columnNames": [
+              "workProfileId",
+              "status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_attendance_records_workProfileId_status` ON `${TABLE_NAME}` (`workProfileId`, `status`)"
+          },
+          {
+            "name": "index_attendance_records_policyVersionId",
+            "unique": false,
+            "columnNames": [
+              "policyVersionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_attendance_records_policyVersionId` ON `${TABLE_NAME}` (`policyVersionId`)"
+          },
+          {
+            "name": "index_attendance_records_shiftTemplateId",
+            "unique": false,
+            "columnNames": [
+              "shiftTemplateId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_attendance_records_shiftTemplateId` ON `${TABLE_NAME}` (`shiftTemplateId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "work_profiles",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "workProfileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "policy_versions",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "policyVersionId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "shift_templates",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "shiftTemplateId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "leave_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `workProfileId` INTEGER NOT NULL, `date` TEXT NOT NULL, `leaveType` TEXT NOT NULL, `customTypeName` TEXT, `dayFraction` TEXT NOT NULL, `linkedAttendanceId` INTEGER, `expiresOn` TEXT, `reason` TEXT, `createdAtEpochMs` INTEGER NOT NULL, FOREIGN KEY(`workProfileId`) REFERENCES `work_profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`linkedAttendanceId`) REFERENCES `attendance_records`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workProfileId",
+            "columnName": "workProfileId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "leaveType",
+            "columnName": "leaveType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "customTypeName",
+            "columnName": "customTypeName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dayFraction",
+            "columnName": "dayFraction",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "linkedAttendanceId",
+            "columnName": "linkedAttendanceId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "expiresOn",
+            "columnName": "expiresOn",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "reason",
+            "columnName": "reason",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "createdAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_leave_records_workProfileId_date",
+            "unique": false,
+            "columnNames": [
+              "workProfileId",
+              "date"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_leave_records_workProfileId_date` ON `${TABLE_NAME}` (`workProfileId`, `date`)"
+          },
+          {
+            "name": "index_leave_records_linkedAttendanceId",
+            "unique": false,
+            "columnNames": [
+              "linkedAttendanceId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_leave_records_linkedAttendanceId` ON `${TABLE_NAME}` (`linkedAttendanceId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "work_profiles",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "workProfileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "attendance_records",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "linkedAttendanceId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "salary_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `workProfileId` INTEGER NOT NULL, `cycleStartDate` TEXT NOT NULL, `cycleEndDate` TEXT NOT NULL, `cycleDisplayLabel` TEXT NOT NULL, `cycleYearMonth` TEXT NOT NULL, `policyVersionIdsUsedJson` TEXT NOT NULL, `payableDaysX100` INTEGER NOT NULL, `lopDaysX100` INTEGER NOT NULL, `grossEarnedPaise` INTEGER NOT NULL, `overtimePayPaise` INTEGER NOT NULL, `bonusOrArrearsPaise` INTEGER NOT NULL, `estimatedEpfEmployeePaise` INTEGER NOT NULL, `canteenDeductionPaise` INTEGER NOT NULL, `otherDeductionsPaise` INTEGER NOT NULL, `estimatedNetPaise` INTEGER NOT NULL, `status` TEXT NOT NULL, `actualCreditedPaise` INTEGER, `creditedDate` TEXT, `breakdownSnapshotJson` TEXT NOT NULL, `finalizedAtEpochMs` INTEGER, `notes` TEXT, `updatedAtEpochMs` INTEGER NOT NULL, FOREIGN KEY(`workProfileId`) REFERENCES `work_profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workProfileId",
+            "columnName": "workProfileId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cycleStartDate",
+            "columnName": "cycleStartDate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cycleEndDate",
+            "columnName": "cycleEndDate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cycleDisplayLabel",
+            "columnName": "cycleDisplayLabel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cycleYearMonth",
+            "columnName": "cycleYearMonth",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "policyVersionIdsUsedJson",
+            "columnName": "policyVersionIdsUsedJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payableDaysX100",
+            "columnName": "payableDaysX100",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lopDaysX100",
+            "columnName": "lopDaysX100",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "grossEarnedPaise",
+            "columnName": "grossEarnedPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "overtimePayPaise",
+            "columnName": "overtimePayPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bonusOrArrearsPaise",
+            "columnName": "bonusOrArrearsPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estimatedEpfEmployeePaise",
+            "columnName": "estimatedEpfEmployeePaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "canteenDeductionPaise",
+            "columnName": "canteenDeductionPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "otherDeductionsPaise",
+            "columnName": "otherDeductionsPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estimatedNetPaise",
+            "columnName": "estimatedNetPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actualCreditedPaise",
+            "columnName": "actualCreditedPaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "creditedDate",
+            "columnName": "creditedDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "breakdownSnapshotJson",
+            "columnName": "breakdownSnapshotJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "finalizedAtEpochMs",
+            "columnName": "finalizedAtEpochMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updatedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_salary_records_workProfileId_cycleStartDate_cycleEndDate",
+            "unique": true,
+            "columnNames": [
+              "workProfileId",
+              "cycleStartDate",
+              "cycleEndDate"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_salary_records_workProfileId_cycleStartDate_cycleEndDate` ON `${TABLE_NAME}` (`workProfileId`, `cycleStartDate`, `cycleEndDate`)"
+          },
+          {
+            "name": "index_salary_records_workProfileId_cycleYearMonth",
+            "unique": false,
+            "columnNames": [
+              "workProfileId",
+              "cycleYearMonth"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_salary_records_workProfileId_cycleYearMonth` ON `${TABLE_NAME}` (`workProfileId`, `cycleYearMonth`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "work_profiles",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "workProfileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "epf_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `workProfileId` INTEGER NOT NULL, `linkedSalaryRecordId` INTEGER, `periodStartDate` TEXT NOT NULL, `periodEndDate` TEXT NOT NULL, `wageMonthLabel` TEXT NOT NULL, `estimatedEpfWagesPaise` INTEGER NOT NULL, `estimatedEmployeePaise` INTEGER NOT NULL, `estimatedEmployerEpfPaise` INTEGER NOT NULL, `estimatedEmployerEpsPaise` INTEGER NOT NULL, `estimatedVpfPaise` INTEGER NOT NULL, `assumptionsSnapshotJson` TEXT NOT NULL, `deductedEmployeePaise` INTEGER, `deductedVpfPaise` INTEGER, `payslipEmployerEpfPaise` INTEGER, `payslipEmployerEpsPaise` INTEGER, `passbookStatus` TEXT NOT NULL, `verifiedEmployeePaise` INTEGER, `verifiedEmployerEpfPaise` INTEGER, `verifiedEmployerEpsPaise` INTEGER, `verifiedVpfPaise` INTEGER, `passbookCreditDate` TEXT, `passbookCheckedAtEpochMs` INTEGER, `verificationNotes` TEXT, `updatedAtEpochMs` INTEGER NOT NULL, FOREIGN KEY(`workProfileId`) REFERENCES `work_profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`linkedSalaryRecordId`) REFERENCES `salary_records`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workProfileId",
+            "columnName": "workProfileId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "linkedSalaryRecordId",
+            "columnName": "linkedSalaryRecordId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "periodStartDate",
+            "columnName": "periodStartDate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "periodEndDate",
+            "columnName": "periodEndDate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wageMonthLabel",
+            "columnName": "wageMonthLabel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estimatedEpfWagesPaise",
+            "columnName": "estimatedEpfWagesPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estimatedEmployeePaise",
+            "columnName": "estimatedEmployeePaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estimatedEmployerEpfPaise",
+            "columnName": "estimatedEmployerEpfPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estimatedEmployerEpsPaise",
+            "columnName": "estimatedEmployerEpsPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estimatedVpfPaise",
+            "columnName": "estimatedVpfPaise",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "assumptionsSnapshotJson",
+            "columnName": "assumptionsSnapshotJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deductedEmployeePaise",
+            "columnName": "deductedEmployeePaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "deductedVpfPaise",
+            "columnName": "deductedVpfPaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "payslipEmployerEpfPaise",
+            "columnName": "payslipEmployerEpfPaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "payslipEmployerEpsPaise",
+            "columnName": "payslipEmployerEpsPaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "passbookStatus",
+            "columnName": "passbookStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "verifiedEmployeePaise",
+            "columnName": "verifiedEmployeePaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "verifiedEmployerEpfPaise",
+            "columnName": "verifiedEmployerEpfPaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "verifiedEmployerEpsPaise",
+            "columnName": "verifiedEmployerEpsPaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "verifiedVpfPaise",
+            "columnName": "verifiedVpfPaise",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "passbookCreditDate",
+            "columnName": "passbookCreditDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "passbookCheckedAtEpochMs",
+            "columnName": "passbookCheckedAtEpochMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "verificationNotes",
+            "columnName": "verificationNotes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updatedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_epf_records_workProfileId_periodStartDate_periodEndDate",
+            "unique": true,
+            "columnNames": [
+              "workProfileId",
+              "periodStartDate",
+              "periodEndDate"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_epf_records_workProfileId_periodStartDate_periodEndDate` ON `${TABLE_NAME}` (`workProfileId`, `periodStartDate`, `periodEndDate`)"
+          },
+          {
+            "name": "index_epf_records_linkedSalaryRecordId",
+            "unique": false,
+            "columnNames": [
+              "linkedSalaryRecordId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_epf_records_linkedSalaryRecordId` ON `${TABLE_NAME}` (`linkedSalaryRecordId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "work_profiles",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "workProfileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "salary_records",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "linkedSalaryRecordId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "audit_log_entries",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `workProfileId` INTEGER NOT NULL, `entityType` TEXT NOT NULL, `entityId` INTEGER NOT NULL, `action` TEXT NOT NULL, `fieldChangesJson` TEXT NOT NULL, `reason` TEXT NOT NULL, `createdAtEpochMs` INTEGER NOT NULL, FOREIGN KEY(`workProfileId`) REFERENCES `work_profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workProfileId",
+            "columnName": "workProfileId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityType",
+            "columnName": "entityType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityId",
+            "columnName": "entityId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "action",
+            "columnName": "action",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fieldChangesJson",
+            "columnName": "fieldChangesJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reason",
+            "columnName": "reason",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "createdAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_audit_log_entries_workProfileId_entityType_entityId",
+            "unique": false,
+            "columnNames": [
+              "workProfileId",
+              "entityType",
+              "entityId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_audit_log_entries_workProfileId_entityType_entityId` ON `${TABLE_NAME}` (`workProfileId`, `entityType`, `entityId`)"
+          },
+          {
+            "name": "index_audit_log_entries_createdAtEpochMs",
+            "unique": false,
+            "columnNames": [
+              "createdAtEpochMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_audit_log_entries_createdAtEpochMs` ON `${TABLE_NAME}` (`createdAtEpochMs`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "work_profiles",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "workProfileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '1d942cf0592c684c9e5e63855f597843')"
+    ]
+  }
+}

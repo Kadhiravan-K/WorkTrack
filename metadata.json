@@ -1,0 +1,6 @@
+{
+  "name": "WorkTrack",
+  "description": "Offline-first Android attendance, salary, and EPFO tracker supporting multiple employer work profiles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
